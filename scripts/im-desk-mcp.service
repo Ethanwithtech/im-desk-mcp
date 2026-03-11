@@ -1,0 +1,27 @@
+[Unit]
+Description=IM Desk MCP Server (HTTP/SSE)
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/im-desk-mcp
+ExecStart=/root/.nvm/versions/node/v22.22.1/bin/node dist/server-http.js
+Restart=always
+RestartSec=5
+
+# 环境变量
+Environment=NODE_ENV=production
+Environment=MCP_PORT=3000
+Environment=MCP_API_KEY=
+Environment=CHROMA_URL=http://localhost:8000
+Environment=CHROMA_COLLECTION=im-desk-docs
+Environment=EMBEDDING_PROVIDER=chromadb
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=im-desk-mcp
+
+[Install]
+WantedBy=multi-user.target

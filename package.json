@@ -1,0 +1,40 @@
+{
+  "name": "im-desk-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for Tencent Cloud IM Desk (智能客服) - 提供 IM 产品文档问答能力",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "im-desk-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "start:http": "node dist/server-http.js",
+    "dev:http": "tsx src/server-http.ts",
+    "ingest": "tsx src/scripts/ingest.ts",
+    "crawl": "tsx src/scripts/crawl.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": ["mcp", "im", "desk", "tencent-cloud", "ai-customer-service"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "cheerio": "^1.0.0",
+    "chromadb": "^1.9.2",
+    "mammoth": "^1.8.0",
+    "marked": "^15.0.6",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.78.1",
+    "turndown": "^7.2.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/turndown": "^5.0.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

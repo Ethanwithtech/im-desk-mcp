@@ -1,0 +1,27 @@
+services:
+  chromadb:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    restart: unless-stopped
+
+  mcp-server:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - chromadb
+    env_file:
+      - .env
+    environment:
+      - CHROMA_URL=http://chromadb:8000
+      - MCP_PORT=3000
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
